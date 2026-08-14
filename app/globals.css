@@ -4,6 +4,7 @@
 /* Font Variables */
 :root {
   --lexi-typography-family-sans: var(--font-founders), system-ui, sans-serif;
+  --lexi-typography-family-ui: var(--font-inter), 'Inter Variable', 'Inter', system-ui, sans-serif;
   --lexi-typography-family-mono: var(--font-founders-mono), ui-monospace, monospace;
 }
 
@@ -36,10 +37,11 @@ body {
 [data-theme="light"] {
   --lexi-bg: #f8f9f9;
   --lexi-fg: #151715;
-  --lexi-fg-muted: #7d827e;
+  /* grey-600, 5.5:1 on #f8f9f9 — the old grey-500 (#7d827e) was 3.7:1, failing AA. */
+  --lexi-fg-muted: var(--lexi-color-grey-600);
   --lexi-accent: #151715;
-  --lexi-border-subtle: rgba(125, 130, 126, 0.2);
-  --lexi-surface-card: rgba(125, 130, 126, 0.06);
+  --lexi-border-subtle: color-mix(in srgb, var(--lexi-color-grey-500) 20%, transparent);
+  --lexi-surface-card: color-mix(in srgb, var(--lexi-color-grey-500) 6%, transparent);
 }
 
 [data-theme="light"] .accent-colored {
@@ -50,13 +52,19 @@ body {
 [data-theme="dark"] {
   --lexi-bg: #151715;
   --lexi-fg: #f8f9f9;
-  --lexi-fg-muted: #7d827e;
+  /* grey-400, 6.1:1 on #151715. */
+  --lexi-fg-muted: var(--lexi-color-grey-400);
   --lexi-accent: #d0e62c;
-  --lexi-border-subtle: rgba(125, 130, 126, 0.2);
-  --lexi-surface-card: rgba(125, 130, 126, 0.06);
+  --lexi-border-subtle: color-mix(in srgb, var(--lexi-color-grey-500) 20%, transparent);
+  --lexi-surface-card: color-mix(in srgb, var(--lexi-color-grey-500) 6%, transparent);
 }
 
 /* Skip Link */
+/* Fixed-ground: background is the theme accent (lime on dark, ink on
+   light), so text colour must flip with it rather than stay hardcoded —
+   a hardcoded black here was invisible against the light theme's ink
+   accent (1:1). Currently unrendered (no .skip-link element in the DOM
+   yet) but fixed so it isn't a landmine if one is added. */
 .skip-link {
   position: absolute;
   top: -40px;
@@ -66,6 +74,10 @@ body {
   padding: 8px;
   text-decoration: none;
   z-index: 100;
+}
+
+[data-theme="light"] .skip-link {
+  color: var(--lexi-color-white);
 }
 
 .skip-link:focus {

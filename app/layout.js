@@ -25,6 +25,16 @@ const foundersGroteskMono = localFont({
   variable: '--font-founders-mono',
 })
 
+// Inter (variable) — the functional UI voice for text at/below the 20px
+// Founders display floor. Self-hosted from the rsms/inter release, not
+// Google Fonts (see public/fonts/INTER-LICENSE.txt).
+const inter = localFont({
+  src: [
+    { path: '../public/fonts/inter-variable.woff2', weight: '100 900', style: 'normal' },
+  ],
+  variable: '--font-inter',
+})
+
 export const metadata = {
   title: 'Haptic Menu · Lexi Play',
   description: 'Long press radial menu with haptic feedback',
@@ -32,7 +42,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${foundersGrotesk.variable} ${foundersGroteskMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${foundersGrotesk.variable} ${foundersGroteskMono.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

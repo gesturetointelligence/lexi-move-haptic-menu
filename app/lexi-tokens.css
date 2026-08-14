@@ -5,13 +5,29 @@
   --lexi-color-black: #151715;
   --lexi-color-grey: #7d827e;
   --lexi-color-white: #f8f9f9;
+
+  /* Grey ramp — Gloss extension (2026-08-14), synced from lexi-brand.css.
+     grey-500 IS the Grey primitive (#7d827e). Muted text draws grey-400
+     (dark, 6.1:1 on #151715) / grey-600 (light, 5.5:1 on #f8f9f9) per theme. */
+  --lexi-color-grey-50: #e6e8e7;
+  --lexi-color-grey-100: #d7d9d8;
+  --lexi-color-grey-200: #bfc2c0;
+  --lexi-color-grey-300: #a7aba8;
+  --lexi-color-grey-400: #929693;
+  --lexi-color-grey-500: #7d827e;
+  --lexi-color-grey-600: #626662;
+  --lexi-color-grey-700: #494c49;
+  --lexi-color-grey-800: #313431;
+  --lexi-color-grey-900: #202220;
+
   --lexi-bg: #151715;
   --lexi-fg: #f8f9f9;
-  --lexi-fg-muted: #7d827e;
+  --lexi-fg-muted: var(--lexi-color-grey-400);
   --lexi-accent: #d0e62c;
-  --lexi-border-subtle: rgba(125, 130, 126, 0.2);
-  --lexi-surface-card: rgba(125, 130, 126, 0.06);
+  --lexi-border-subtle: color-mix(in srgb, var(--lexi-color-grey-500) 20%, transparent);
+  --lexi-surface-card: color-mix(in srgb, var(--lexi-color-grey-500) 6%, transparent);
   --lexi-typography-family-sans: 'Founders Grotesk', system-ui, sans-serif;
+  --lexi-typography-family-ui: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --lexi-typography-family-mono: 'Founders Grotesk Mono', ui-monospace, monospace;
   --lexi-typography-scale-xs: 12px;
   --lexi-typography-scale-sm: 16px;
@@ -33,15 +49,17 @@
   --lexi-typography-tracking-wide: 0.04em;
   --lexi-typography-tracking-wider: 0.08em;
   --lexi-typography-tracking-widest: 0.16em;
-  --lexi-typography-composite-display: 400 128px/1 'Founders Grotesk', system-ui, sans-serif;
-  --lexi-typography-composite-heading-1: 400 80px/1 'Founders Grotesk', system-ui, sans-serif;
-  --lexi-typography-composite-heading-2: 400 48px/1 'Founders Grotesk', system-ui, sans-serif;
-  --lexi-typography-composite-heading-3: 300 32px/1 'Founders Grotesk', system-ui, sans-serif;
-  --lexi-typography-composite-body-large: 300 32px/1.3 'Founders Grotesk', system-ui, sans-serif;
-  --lexi-typography-composite-body-medium: 300 24px/1.3 'Founders Grotesk', system-ui, sans-serif;
-  --lexi-typography-composite-body-small: 300 16px/1.3 'Founders Grotesk', system-ui, sans-serif;
-  --lexi-typography-composite-label: 400 12px/1 'Founders Grotesk Mono', ui-monospace, monospace;
-  --lexi-typography-composite-code: 400 16px/1.3 'Founders Grotesk Mono', ui-monospace, monospace;
+  --lexi-typography-composite-display: 400 128px/1 var(--lexi-typography-family-sans);
+  --lexi-typography-composite-heading-1: 400 80px/1 var(--lexi-typography-family-sans);
+  --lexi-typography-composite-heading-2: 400 48px/1 var(--lexi-typography-family-sans);
+  --lexi-typography-composite-heading-3: 300 32px/1 var(--lexi-typography-family-sans);
+  --lexi-typography-composite-body-large: 300 32px/1.3 var(--lexi-typography-family-sans);
+  --lexi-typography-composite-body-medium: 300 24px/1.3 var(--lexi-typography-family-sans);
+  /* Below the 20px Founders display floor — functional voice, so Inter. */
+  --lexi-typography-composite-body-small: 300 16px/1.3 var(--lexi-typography-family-ui);
+  /* 14px = the hard mono floor (was 12px, under the floor). */
+  --lexi-typography-composite-label: 400 14px/1 var(--lexi-typography-family-mono);
+  --lexi-typography-composite-code: 400 16px/1.3 var(--lexi-typography-family-mono);
   --lexi-spacing-0: 0px;
   --lexi-spacing-1: 4px;
   --lexi-spacing-2: 8px;

@@ -166,7 +166,7 @@ export default function HapticRadialMenu() {
             ))}
 
             <svg className="menu-bg" width="200" height="200" viewBox="-100 -100 200 200">
-              <circle cx="0" cy="0" r="80" fill="none" stroke="var(--lexi-border)" strokeWidth="1" opacity="0.2" />
+              <circle cx="0" cy="0" r="80" fill="none" stroke="var(--lexi-border-subtle)" strokeWidth="1" opacity="0.2" />
             </svg>
           </div>
         )}
