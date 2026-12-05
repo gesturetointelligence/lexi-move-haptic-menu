@@ -1,6 +1,7 @@
 .experiment-content {
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   background: var(--lexi-bg);
   display: flex;
   flex-direction: column;
@@ -14,9 +15,12 @@
   align-items: center;
   justify-content: center;
   cursor: crosshair;
+  touch-action: none;
+  overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .bottom-instructions {
@@ -42,22 +46,25 @@
 
 .radial-menu {
   position: fixed;
+  left: 0;
+  top: 0;
   width: 200px;
   height: 200px;
-  transform: translate(-50%, -50%);
+  transform: translate3d(var(--menu-x, 0px), var(--menu-y, 0px), 0) translate(-50%, -50%);
   pointer-events: none;
   z-index: 1000;
+  will-change: transform, opacity;
   animation: menuAppear 0.2s ease-out forwards;
 }
 
 @keyframes menuAppear {
   from {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8);
+    transform: translate3d(var(--menu-x, 0px), var(--menu-y, 0px), 0) translate(-50%, -50%) scale(0.8);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate3d(var(--menu-x, 0px), var(--menu-y, 0px), 0) translate(-50%, -50%) scale(1);
   }
 }
 
@@ -89,7 +96,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease-out;
   transform-origin: center;
 }
 
@@ -121,7 +127,7 @@
   align-items: center;
   justify-content: center;
   color: var(--lexi-fg-muted);
-  transition: all 0.2s ease-out;
+  transition: transform 0.2s ease-out, background-color 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -135,7 +141,7 @@
   color: var(--lexi-fg-muted);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.2s ease-out;
+  transition: opacity 0.2s ease-out, color 0.2s ease-out;
 }
 
 .menu-option.selected .option-icon {
@@ -151,8 +157,11 @@
   color: var(--lexi-accent);
 }
 
-
 /* Theme adjustments */
+:root {
+  --lexi-accent-rgb: 208, 230, 44;
+}
+
 [data-theme="light"] {
   --lexi-accent-rgb: 21, 23, 21;
 }
@@ -161,18 +170,8 @@
   --lexi-accent-rgb: 208, 230, 44;
 }
 
-/* Disable default touch behaviors */
-.touch-area {
-  touch-action: none;
-}
-
-
 /* Mobile optimizations */
 @media (max-width: 768px) {
-  .instructions h2 {
-    font-size: var(--lexi-font-size-display-xs);
-  }
-
   .menu-option {
     width: 50px;
     height: 50px;

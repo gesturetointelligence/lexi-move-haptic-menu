@@ -5,21 +5,22 @@ import ThemeScript from './components/ThemeScript'
 const foundersGrotesk = localFont({
   src: [
     {
-      path: '../public/fonts/founders-grotesk-light.woff2',
+      path: './fonts/founders-grotesk-light.woff2',
       weight: '300',
       style: 'normal',
     },
     {
-      path: '../public/fonts/founders-grotesk-regular.woff2',
+      path: './fonts/founders-grotesk-regular.woff2',
       weight: '400',
       style: 'normal',
     },
   ],
   variable: '--font-founders',
+  preload: false,
 })
 
 const foundersGroteskMono = localFont({
-  src: '../public/fonts/founders-grotesk-mono-regular.woff2',
+  src: './fonts/founders-grotesk-mono-regular.woff2',
   weight: '400',
   style: 'normal',
   variable: '--font-founders-mono',
@@ -27,10 +28,10 @@ const foundersGroteskMono = localFont({
 
 // Inter (variable) — the functional UI voice for text at/below the 20px
 // Founders display floor. Self-hosted from the rsms/inter release, not
-// Google Fonts (see public/fonts/INTER-LICENSE.txt).
+// Google Fonts (see app/fonts/INTER-LICENSE.txt).
 const inter = localFont({
   src: [
-    { path: '../public/fonts/inter-variable.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/inter-variable.woff2', weight: '100 900', style: 'normal' },
   ],
   variable: '--font-inter',
 })
